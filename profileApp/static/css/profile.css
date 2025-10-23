@@ -92,3 +92,23 @@
   box-shadow: 0 8px 15px rgba(0,0,0,0.15);
   background: #fefefe;
 }
+
+.follow-btn {
+  display: inline-block;
+  background: #e60023;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.follow-btn:hover {
+  background: #c7001d;
+}
+
+.follow-btn.following {
+  background: #ddd;
+  color: #333;
+}

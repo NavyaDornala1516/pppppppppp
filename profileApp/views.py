@@ -75,3 +75,4 @@ def edit_profile(request):
         form = ProfileForm(instance=profile)
     
     return render(request, 'profileApp/edit_profile.html', {'form': form})
+

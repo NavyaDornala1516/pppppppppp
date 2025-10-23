@@ -17,15 +17,14 @@
 </div>
 
 <div class="profile-tabs">
-  <a href="{% url 'profile_pins' profile.user.username %}" 
-     class="tab-btn {% if active_tab == 'pins' %}active{% endif %}" data-tab="pins">Pins</a>
-  <a href="{% url 'profile_saved' profile.user.username %}" 
-     class="tab-btn {% if active_tab == 'saved' %}active{% endif %}" data-tab="saved">Saved</a>
-  <a href="{% url 'profile_boards' profile.user.username %}" 
-     class="tab-btn {% if active_tab == 'boards' %}active{% endif %}" data-tab="boards">Boards</a>
+  <a href="{% url 'profile_pins' profile.user.username %}"
+    class="tab-btn {% if active_tab == 'pins' %}active{% endif %}" data-tab="pins">Pins</a>
+  <a href="{% url 'profile_saved' profile.user.username %}"
+    class="tab-btn {% if active_tab == 'saved' %}active{% endif %}" data-tab="saved">Saved</a>
+  <a href="{% url 'profile_boards' profile.user.username %}"
+    class="tab-btn {% if active_tab == 'boards' %}active{% endif %}" data-tab="boards">Boards</a>
 </div>
 
-<!-- Pins Tab -->
 <div class="tab-content" id="pins" style="display: {% if active_tab == 'pins' %}block{% else %}none{% endif %};">
   <div class="pin-grid">
     {% for pin in user_pins %}
@@ -38,7 +37,6 @@
   </div>
 </div>
 
-<!-- Saved Tab -->
 <div class="tab-content" id="saved" style="display: {% if active_tab == 'saved' %}block{% else %}none{% endif %};">
   <div class="pin-grid">
     {% for pin in saved_pins %}
@@ -51,7 +49,7 @@
   </div>
 </div>
 
-<div class="tab-content" id="boards" style="display: {% if active_tab == 'boards' %}block{% else %}none{% endif %};">
+<div class="tab-content" id="boards" style="display: {% if active_tab == 'boards' %}block{% else %}none{% endif %}};">
   <div class="board-grid">
     {% for board in user_boards %}
     <a href="{% url 'board_detail' board.id %}" class="board-item">
@@ -67,17 +65,17 @@
 
 {% block extra_js %}
 <script>
-const tabs = document.querySelectorAll('.tab-btn');
-const contents = document.querySelectorAll('.tab-content');
+  const tabs = document.querySelectorAll('.tab-btn');
+  const contents = document.querySelectorAll('.tab-content');
 
-tabs.forEach(tab => {
-  tab.addEventListener('click', (e) => {
-    e.preventDefault(); // Prevent page reload
-    tabs.forEach(t => t.classList.remove('active'));
-    tab.classList.add('active');
-    contents.forEach(c => c.style.display = 'none');
-    document.getElementById(tab.dataset.tab).style.display = 'block';
+  tabs.forEach(tab => {
+    tab.addEventListener('click', (e) => {
+      e.preventDefault();
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      contents.forEach(c => c.style.display = 'none');
+      document.getElementById(tab.dataset.tab).style.display = 'block';
+    });
   });
-});
 </script>
 {% endblock %}

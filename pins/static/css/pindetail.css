@@ -59,18 +59,25 @@ body {
 .action-btn:hover {
   transform: scale(1.1);
   background: #fff;
+
 }
 
 .liked i {
   color: #e60023;
+  height: 30px;
+  width: 30px;
 }
 
 .saved i {
   color: #007bff;
+  height: 30px;
+  width: 30px;
 }
 
 .delete-btn i {
   color: #ff3333;
+  height: 30px;
+  width: 30px;
 }
 
 .pin-details {
@@ -194,3 +201,4 @@ body {
 .related-pin-card:hover {
   transform: scale(1.03);
 }
+

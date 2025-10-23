@@ -8,4 +8,5 @@ urlpatterns = [
     path('<str:username>/saved/', views.profile_saved, name='profile_saved'),
     path('<str:username>/boards/', views.profile_boards, name='profile_boards'),
     path('<str:username>/', views.view_profile, name='view_profile'),  
+    
 ]
