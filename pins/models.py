@@ -35,7 +35,7 @@ class Like(models.Model):
 
 class SavedPin(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='saved_pins')
-    pin = models.ForeignKey(Pin, on_delete=models.CASCADE, related_name='savedpin')
+    pin = models.ForeignKey(Pin, on_delete=models.CASCADE, related_name='saved_by')
     saved_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

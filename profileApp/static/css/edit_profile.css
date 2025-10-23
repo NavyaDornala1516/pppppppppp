@@ -1,0 +1,89 @@
+.edit-profile-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 80vh;
+  padding: 40px 20px;
+  background: #f6f6f6; 
+}
+
+.edit-profile-card {
+  background: #fff;
+  padding: 30px 40px;
+  border-radius: 16px;
+  max-width: 500px;
+  width: 100%;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.edit-profile-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+.edit-profile-card h2 {
+  text-align: center;
+  font-size: 2rem;
+  color: #e60023; 
+  margin-bottom: 25px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.edit-profile-card form {
+  display: flex;
+  flex-direction: column;
+}
+
+.edit-profile-card form p {
+  margin-bottom: 15px;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.edit-profile-card input[type="text"],
+.edit-profile-card input[type="email"],
+.edit-profile-card input[type="file"],
+.edit-profile-card textarea {
+  padding: 12px 15px;
+  font-size: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  width: 50%;
+  height: 20%;
+  box-sizing: border-box;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+  background: #fafafa;
+}
+
+.edit-profile-card input:focus,
+.edit-profile-card textarea:focus {
+  outline: none;
+  border-color: #e60023;
+  box-shadow: 0 0 0 3px rgba(230, 0, 35, 0.15);
+}
+
+.edit-profile-card button {
+  margin-top: 20px;
+  padding: 12px 20px;
+  background: #e60023;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.edit-profile-card button:hover {
+  background: #ff1f45;
+  transform: translateY(-2px);
+}
+
+.edit-profile-card input[type="file"] {
+  padding: 8px;
+  background: #fff;
+  border-radius: 10px;
+}

@@ -12,12 +12,10 @@ urlpatterns = [
     path('login/', views.login_user, name='login'),
     path('logout/', views.logout_user, name='logout'),
 
-    # Boards URLs
     path('boards/', boards_views.boards_list, name='boards_list'),
     path('boards/create/', boards_views.create_board, name='create_board'),
     path('boards/<int:pk>/delete/', boards_views.delete_board, name='delete_board'),
 
-    # Pins URLs
     path('pins/create/', views.create_pin, name='create_pin'),
     path('pins/<int:pk>/delete/', views.delete_pin, name='delete_pin'),
     path('pins/<int:pin_id>/', views.pin_detail, name='pin_detail'),

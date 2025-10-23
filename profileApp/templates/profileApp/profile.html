@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/profile.css' %}?v=2">
+<link rel="stylesheet" href="{% static 'css/profile.css' %}?v=4">
 {% endblock %}
 
 {% block content %}
@@ -16,11 +16,33 @@
   {% endif %}
 </div>
 
-<div class="saved-pins-section">
-  <h3>Saved Pins</h3>
-  <div class="saved-pin-grid">
+<div class="profile-tabs">
+  <a href="{% url 'profile_pins' profile.user.username %}" 
+     class="tab-btn {% if active_tab == 'pins' %}active{% endif %}" data-tab="pins">Pins</a>
+  <a href="{% url 'profile_saved' profile.user.username %}" 
+     class="tab-btn {% if active_tab == 'saved' %}active{% endif %}" data-tab="saved">Saved</a>
+  <a href="{% url 'profile_boards' profile.user.username %}" 
+     class="tab-btn {% if active_tab == 'boards' %}active{% endif %}" data-tab="boards">Boards</a>
+</div>
+
+<!-- Pins Tab -->
+<div class="tab-content" id="pins" style="display: {% if active_tab == 'pins' %}block{% else %}none{% endif %};">
+  <div class="pin-grid">
+    {% for pin in user_pins %}
+    <a href="{% url 'pin_detail' pin.id %}" class="pin-item">
+      <img src="{{ pin.image.url }}" alt="{{ pin.title }}">
+    </a>
+    {% empty %}
+    <p>No pins uploaded yet.</p>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Saved Tab -->
+<div class="tab-content" id="saved" style="display: {% if active_tab == 'saved' %}block{% else %}none{% endif %};">
+  <div class="pin-grid">
     {% for pin in saved_pins %}
-    <a href="{% url 'pin_detail' pin.id %}" class="saved-pin">
+    <a href="{% url 'pin_detail' pin.id %}" class="pin-item">
       <img src="{{ pin.image.url }}" alt="{{ pin.title }}">
     </a>
     {% empty %}
@@ -28,4 +50,34 @@
     {% endfor %}
   </div>
 </div>
+
+<div class="tab-content" id="boards" style="display: {% if active_tab == 'boards' %}block{% else %}none{% endif %};">
+  <div class="board-grid">
+    {% for board in user_boards %}
+    <a href="{% url 'board_detail' board.id %}" class="board-item">
+      <h4>{{ board.title }}</h4>
+      <p>{{ board.pins.count }} pins</p>
+    </a>
+    {% empty %}
+    <p>No boards created yet.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const tabs = document.querySelectorAll('.tab-btn');
+const contents = document.querySelectorAll('.tab-content');
+
+tabs.forEach(tab => {
+  tab.addEventListener('click', (e) => {
+    e.preventDefault(); // Prevent page reload
+    tabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    contents.forEach(c => c.style.display = 'none');
+    document.getElementById(tab.dataset.tab).style.display = 'block';
+  });
+});
+</script>
 {% endblock %}

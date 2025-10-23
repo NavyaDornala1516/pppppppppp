@@ -9,10 +9,6 @@ body {
   gap: 2rem;
   padding: 2rem 5rem;
 }
-
-/* ---------------------------
-   Left: Pin Detail Card
-----------------------------*/
 .pin-detail-card {
   background: #fff;
   border-radius: 20px;
@@ -41,7 +37,6 @@ body {
   transform: scale(1.02);
 }
 
-/* Floating Buttons */
 .floating-actions {
   position: absolute;
   top: 16px;
@@ -78,9 +73,6 @@ body {
   color: #ff3333;
 }
 
-/* ---------------------------
-   Pin Info Section
-----------------------------*/
 .pin-details {
   padding: 1.5rem 2rem;
 }
@@ -103,9 +95,6 @@ body {
   color: #888;
 }
 
-/* ---------------------------
-   Comments Section
-----------------------------*/
 .comment-section {
   margin-top: 1.5rem;
   border-top: 1px solid #eee;
@@ -164,9 +153,6 @@ body {
   margin-top: 1rem;
 }
 
-/* ---------------------------
-   Right: Related Pins
-----------------------------*/
 .related-pins {
   display: flex;
   flex-direction: column;
@@ -192,6 +178,10 @@ body {
   border-radius: 16px;
   overflow: hidden;
   transition: 0.3s ease;
+}
+
+.downloadicon{
+  color: #aba8a8;
 }
 
 .related-pin-card img {

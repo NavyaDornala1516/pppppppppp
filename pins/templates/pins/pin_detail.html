@@ -12,7 +12,6 @@
 
 <div class="pin-page">
 
-  <!-- LEFT SIDE: Pin Detail -->
   <div class="pin-detail-card">
     <div class="pin-image-container">
       <img src="{{ pin.image.url }}" alt="{{ pin.title }}" class="main-pin-image">
@@ -24,7 +23,7 @@
           <i class="fa-solid fa-bookmark"></i>
         </button>
         <a href="{{ pin.image.url }}" download class="action-btn">
-          <i class="fa-solid fa-download"></i>
+          <i class="fa-solid fa-download downloadicon"></i>
         </a>
         {% if request.user == pin.user %}
         <form method="post" action="{% url 'delete_pin' pin.pk %}">
@@ -65,9 +64,7 @@
     </div>
   </div>
 
-  <!-- RIGHT SIDE: More Like This -->
   <div class="related-pins">
-    <h3>More like this</h3>
     <div class="related-grid">
       {% for other_pin in other_pins %}
       <a href="{% url 'pin_detail' other_pin.id %}" class="related-pin-card">
@@ -101,7 +98,6 @@
     const likeIcon = likeBtn.querySelector('i');
     const saveIcon = saveBtn.querySelector('i');
 
-    // LIKE
     likeBtn.addEventListener('click', () => {
       fetch("{% url 'toggle_like' pin.id %}", {
         method: 'POST',
@@ -112,10 +108,12 @@
           likeBtn.classList.toggle('liked', data.liked);
           likeIcon.classList.add('fa-beat');
           setTimeout(() => likeIcon.classList.remove('fa-beat'), 300);
+
+          const likeCountEl = document.querySelector('.pin-meta span:first-child');
+          likeCountEl.textContent = `${data.like_count} likes`;
         });
     });
 
-    // SAVE
     saveBtn.addEventListener('click', () => {
       fetch("{% url 'save_pin' pin.id %}", {
         method: 'POST',
@@ -126,8 +124,11 @@
           saveBtn.classList.toggle('saved', data.saved);
           saveIcon.classList.add('fa-bounce');
           setTimeout(() => saveIcon.classList.remove('fa-bounce'), 400);
+
         });
     });
+
+
   });
 </script>
 

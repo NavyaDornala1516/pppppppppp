@@ -126,7 +126,6 @@ def delete_pin(request, pk):
 def pin_detail(request, pin_id):
     pin = get_object_or_404(Pin, id=pin_id)
     
-    # ✅ Fetch only pins created by the same user (exclude the current pin)
     other_pins = Pin.objects.filter(user=pin.user).exclude(id=pin.id)[:10]
 
     liked_by_user = pin.likes.filter(user=request.user).exists() if request.user.is_authenticated else False
@@ -156,7 +155,6 @@ def add_comment(request, pin_id):
             Comment.objects.create(pin=pin, user=request.user, text=text)
     return redirect('pin_detail', pin_id=pin_id)
 
-
 @login_required
 def toggle_like(request, pin_id):
     if request.method == 'POST':
@@ -173,8 +171,6 @@ def toggle_like(request, pin_id):
         })
     return JsonResponse({'error': 'Invalid request'}, status=400)
 
-
-
 @login_required
 def save_pin(request, pin_id):
     if request.method == 'POST':
@@ -182,9 +178,12 @@ def save_pin(request, pin_id):
         saved_pin, created = SavedPin.objects.get_or_create(user=request.user, pin=pin)
         if not created:
             saved_pin.delete()
-            return JsonResponse({'saved': False})
-        return JsonResponse({'saved': True})
+            saved = False
+        else:
+            saved = True
+        return JsonResponse({'saved': saved, 'saved_count': pin.saved_by.count()})
     return JsonResponse({'error': 'Invalid request'}, status=400)
+
 
 
 
