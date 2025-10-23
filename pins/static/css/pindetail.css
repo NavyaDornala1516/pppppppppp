@@ -1,207 +1,206 @@
-.pin-detail-wrapper {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 40px;
-  max-width: 1400px;
-  margin: 50px auto;
-  padding: 0 20px;
-  font-family: 'Segoe UI', sans-serif;
-}
-
-.pin-left {
-  flex: 1 1 55%;
-  min-width: 500px;
-}
-
-.pin-card {
+body {
   background: #fff;
-  border-radius: 16px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  padding: 20px;
+  font-family: "Inter", sans-serif;
 }
 
-.pin-image-box {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-radius: 16px;
+.pin-page {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  gap: 2rem;
+  padding: 2rem 5rem;
+}
+
+/* ---------------------------
+   Left: Pin Detail Card
+----------------------------*/
+.pin-detail-card {
+  background: #fff;
+  border-radius: 20px;
   overflow: hidden;
-  background: #fafafa;
-}
-
-.pin-image-box img {
-  width: 100%;
-  height: auto;
-  border-radius: 16px;
-  object-fit: contain; 
-  max-height: 700px;
-}
-
-.pin-info-box {
-  margin-top: 20px;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.08);
   display: flex;
   flex-direction: column;
-  gap: 20px;
 }
 
-.pin-actions {
+.pin-image-container {
+  position: relative;
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
+  background: #f9f9f9;
+  padding: 1rem;
+}
+
+.main-pin-image {
+  max-width: 100%;
+  border-radius: 16px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.main-pin-image:hover {
+  transform: scale(1.02);
+}
+
+/* Floating Buttons */
+.floating-actions {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
   gap: 10px;
 }
 
-.btn-action {
-  background: #f8f8f8;
+.action-btn {
+  background: rgba(255, 255, 255, 0.95);
   border: none;
-  padding: 8px 14px;
-  border-radius: 24px;
-  font-size: 15px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.btn-action:hover {
-  background: #e1e1e1;
-  transform: scale(1.05);
-}
-
-.like-btn i {
-  color: #e60023;
-  height: 20px;
-  width: 20px;
-}
-
-.pin-user {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.user-avatar {
-  width: 45px;
-  height: 45px;
   border-radius: 50%;
-  object-fit: cover;
+  padding: 10px 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
 }
 
-.pin-info h2 {
-  font-size: 22px;
-  margin-bottom: 5px;
+.action-btn:hover {
+  transform: scale(1.1);
+  background: #fff;
 }
 
-.pin-info p {
-  color: #555;
-  line-height: 1.5;
+.liked i {
+  color: #e60023;
 }
 
-.pin-comments h3 {
-  margin-bottom: 10px;
+.saved i {
+  color: #007bff;
 }
 
-.pin-comments ul {
-  list-style: none;
-  padding-left: 0;
-  margin-bottom: 10px;
-  max-height: 250px;
-  overflow-y: auto;
+.delete-btn i {
+  color: #ff3333;
 }
 
-.pin-comments li {
-  padding: 8px 0;
-  border-bottom: 1px solid #eee;
+/* ---------------------------
+   Pin Info Section
+----------------------------*/
+.pin-details {
+  padding: 1.5rem 2rem;
 }
 
-.pin-comments form {
+.pin-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #333;
+}
+
+.pin-description {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  color: #666;
+}
+
+.pin-meta {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  color: #888;
+}
+
+/* ---------------------------
+   Comments Section
+----------------------------*/
+.comment-section {
+  margin-top: 1.5rem;
+  border-top: 1px solid #eee;
+  padding-top: 1rem;
+}
+
+.comment-section h3 {
+  font-size: 1.1rem;
+  color: #333;
+  margin-bottom: 0.8rem;
+}
+
+.comment-form {
   display: flex;
   gap: 10px;
-  margin-top: 8px;
+  margin-bottom: 1rem;
 }
 
-.pin-comments input[type="text"] {
+.comment-form input {
   flex: 1;
   padding: 10px 14px;
-  border-radius: 24px;
-  border: 1px solid #ccc;
+  border: 1px solid #ddd;
+  border-radius: 25px;
   outline: none;
+  background: #fafafa;
 }
 
-.pin-comments button {
+.comment-form button {
   background: #e60023;
   border: none;
-  padding: 10px 14px;
-  border-radius: 50%;
   color: #fff;
+  border-radius: 50%;
+  padding: 10px 12px;
   cursor: pointer;
+  transition: 0.3s ease;
 }
 
-.pin-right {
-  flex: 1 1 40%;
-  min-width: 400px;
+.comment-form button:hover {
+  background: #c4001d;
+}
+
+.comment-list {
+  list-style: none;
+  padding: 0;
+}
+
+.comment-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid #f3f3f3;
+  font-size: 0.95rem;
+}
+
+.no-comments {
+  color: #888;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+/* ---------------------------
+   Right: Related Pins
+----------------------------*/
+.related-pins {
   display: flex;
   flex-direction: column;
-  gap: 20px;
 }
 
-.pin-right h3 {
-  font-size: 1.4rem;
-  font-weight: 600;
-  margin-bottom: 10px;
+.related-pins h3 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  color: #333;
 }
 
-.related-pin-grid {
+.related-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+  overflow-y: auto;
+  height: 85vh;
+  padding-right: 0.5rem;
 }
 
-.related-pin img {
-  width: 100%;
-  height: auto;
+.related-pin-card {
+  display: block;
   border-radius: 16px;
-  object-fit: contain; 
-  background: #fafafa;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  overflow: hidden;
+  transition: 0.3s ease;
 }
 
-.related-pin img:hover {
-  transform: scale(1.04);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+.related-pin-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16px;
 }
 
-.like-btn.liked {
-  background: rgba(230, 0, 35, 0.1);
-  color: #e60023;
-  border: 1px solid #e60023;
-}
-
-.like-btn.liked i {
-  color: #e60023;
-}
-
-
-@media (max-width: 1024px) {
-  .pin-detail-wrapper {
-    flex-direction: column;
-  }
-
-  .pin-left,
-  .pin-right {
-    min-width: 100%;
-  }
-
-  .related-pin-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-@media (max-width: 600px) {
-  .related-pin-grid {
-    grid-template-columns: 1fr;
-  }
+.related-pin-card:hover {
+  transform: scale(1.03);
 }

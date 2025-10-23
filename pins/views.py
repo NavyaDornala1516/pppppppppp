@@ -6,7 +6,7 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect, get_object_or_404
 from .forms import BoardForm, PinForm
 from boards.models import Board
-from .models import Pin, Comment, Like
+from .models import Pin, Comment, Like, SavedPin
 from django.http import JsonResponse
 
 
@@ -106,7 +106,7 @@ def create_pin(request):
 
 def board_list(request):
     boards = Board.objects.all()
-    return render(request, 'boards/board_list.html', {'boards': boards})
+    return render(request, 'boards/boards_list.html', {'boards': boards})
 
 
 @login_required
@@ -114,73 +114,78 @@ def pin_list(request):
     pins = Pin.objects.filter(user=request.user)
     return render(request, 'pins/pin_list.html', {'pins': pins})
 
+@login_required
 def delete_pin(request, pk):
     pin = get_object_or_404(Pin, pk=pk)
-    if request.user == pin.owner:
+    if request.user == pin.user:
         pin.delete()
     return redirect('home')
 
+
+@login_required
 def pin_detail(request, pin_id):
     pin = get_object_or_404(Pin, id=pin_id)
-    other_pins = Pin.objects.exclude(id=pin.id)[:10]
+    
+    # ✅ Fetch only pins created by the same user (exclude the current pin)
+    other_pins = Pin.objects.filter(user=pin.user).exclude(id=pin.id)[:10]
 
     liked_by_user = pin.likes.filter(user=request.user).exists() if request.user.is_authenticated else False
+    saved_by_user = SavedPin.objects.filter(user=request.user, pin=pin).exists() if request.user.is_authenticated else False
+    comments = pin.comments.all()
+    like_count = pin.likes.count()
 
     context = {
         'pin': pin,
         'other_pins': other_pins,
         'liked_by_user': liked_by_user,
+        'saved_by_user': saved_by_user,
+        'comments': comments,
+        'like_count': like_count,
     }
     return render(request, 'pins/pin_detail.html', context)
 
 
+
+
 @login_required
 def add_comment(request, pin_id):
-    pin = get_object_or_404(Pin, id=pin_id)
-
-    if request.method == "POST":
-        text = request.POST.get("comment")
+    if request.method == 'POST':
+        pin = get_object_or_404(Pin, id=pin_id)
+        text = request.POST.get('comment')
         if text:
-            Comment.objects.create(
-                pin=pin,
-                user=request.user,
-                text=text
-            )
+            Comment.objects.create(pin=pin, user=request.user, text=text)
     return redirect('pin_detail', pin_id=pin_id)
 
 
 @login_required
 def toggle_like(request, pin_id):
-    pin = get_object_or_404(Pin, id=pin_id)
-    user = request.user
+    if request.method == 'POST':
+        pin = get_object_or_404(Pin, id=pin_id)
+        like, created = Like.objects.get_or_create(pin=pin, user=request.user)
+        if not created:
+            like.delete()
+            liked = False
+        else:
+            liked = True
+        return JsonResponse({
+            'liked': liked,
+            'like_count': pin.likes.count()
+        })
+    return JsonResponse({'error': 'Invalid request'}, status=400)
 
-    existing_like = Like.objects.filter(pin=pin, user=user).first()
-
-    if existing_like:
-        existing_like.delete()
-        liked = False
-    else:
-        Like.objects.create(pin=pin, user=user)
-        liked = True
-
-    pin.refresh_from_db()
-
-    return JsonResponse({
-        'liked': liked,
-        'likes_count': pin.likes.count()
-    })
 
 
 @login_required
 def save_pin(request, pin_id):
-    pin = get_object_or_404(Pin, id=pin_id)
-    if request.user in pin.saved_by.all():
-        pin.saved_by.remove(request.user)
-        saved = False
-    else:
-        pin.saved_by.add(request.user)
-        saved = True
-    return JsonResponse({'saved': saved})
+    if request.method == 'POST':
+        pin = get_object_or_404(Pin, id=pin_id)
+        saved_pin, created = SavedPin.objects.get_or_create(user=request.user, pin=pin)
+        if not created:
+            saved_pin.delete()
+            return JsonResponse({'saved': False})
+        return JsonResponse({'saved': True})
+    return JsonResponse({'error': 'Invalid request'}, status=400)
+
 
 
 def profile_view(request, username):

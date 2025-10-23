@@ -1,0 +1,83 @@
+/* ==============================
+   HOME PAGE (Pinterest-like grid)
+   ============================== */
+
+/* General Layout */
+.content {
+  margin-left: 90px;
+  margin-top: 80px;
+  padding: 25px;
+  background-color: #fafafa;
+  min-height: 100vh;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Heading */
+.content h2 {
+  font-weight: 600;
+  font-size: 1.4rem;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+/* Masonry Grid */
+.pin-grid {
+  column-count: 5;
+  column-gap: 16px;
+  padding-bottom: 40px;
+}
+
+@media (max-width: 1600px) {
+  .pin-grid { column-count: 4; }
+}
+@media (max-width: 1200px) {
+  .pin-grid { column-count: 3; }
+}
+@media (max-width: 800px) {
+  .pin-grid { column-count: 2; }
+}
+@media (max-width: 500px) {
+  .pin-grid { column-count: 1; }
+}
+
+/* Pin Card */
+.pin-card {
+  display: inline-block;
+  width: 100%;
+  margin-bottom: 16px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  break-inside: avoid;
+  cursor: pointer;
+}
+
+.pin-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+
+/* Image */
+.pin-card img {
+  width: 100%;
+  border-radius: 16px;
+  display: block;
+}
+
+/* Title (optional) */
+.pin-card p {
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  color: #333;
+  font-weight: 500;
+}
+
+/* Empty message */
+.no-pins {
+  text-align: center;
+  color: #666;
+  margin-top: 50px;
+  font-size: 1rem;
+}

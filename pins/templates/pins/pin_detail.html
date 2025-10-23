@@ -1,112 +1,134 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
 {% load static %}
 
-{% block title %}{{ pin.title }} | Pin{% endblock %}
+{% block title %}{{ pin.title }} | Pinterest{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/pindetail.css' %}">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<link rel="stylesheet" href="{% static 'css/pindetail.css' %}?v=10">
 {% endblock %}
 
 {% block content %}
-<div class="pin-detail-wrapper">
 
-  <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
+<div class="pin-page">
 
-  <div class="pin-left">
-    <div class="pin-card">
-      <div class="pin-image-box">
-        <img src="{{ pin.image.url }}" alt="{{ pin.title }}">
+  <!-- LEFT SIDE: Pin Detail -->
+  <div class="pin-detail-card">
+    <div class="pin-image-container">
+      <img src="{{ pin.image.url }}" alt="{{ pin.title }}" class="main-pin-image">
+      <div class="floating-actions">
+        <button id="like-btn" data-liked="{{ liked_by_user|yesno:'true,false' }}" class="action-btn">
+          <i class="fa-solid fa-heart"></i>
+        </button>
+        <button id="save-btn" data-saved="{{ saved_by_user|yesno:'true,false' }}" class="action-btn">
+          <i class="fa-solid fa-bookmark"></i>
+        </button>
+        <a href="{{ pin.image.url }}" download class="action-btn">
+          <i class="fa-solid fa-download"></i>
+        </a>
+        {% if request.user == pin.user %}
+        <form method="post" action="{% url 'delete_pin' pin.pk %}">
+          {% csrf_token %}
+          <button type="submit" class="action-btn delete-btn">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </form>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="pin-details">
+      <h2 class="pin-title">{{ pin.title }}</h2>
+      <p class="pin-description">{{ pin.description }}</p>
+
+      <div class="pin-meta">
+        <span><strong>{{ pin.likes.count }}</strong> likes</span>
+        <span>• Uploaded by <strong>{{ pin.user.username }}</strong></span>
       </div>
 
-      <div class="pin-info-box">
-        <div class="pin-actions">
-          <button class="btn-action save-btn {% if user in pin.saved_by.all %}saved{% endif %}"
-            data-pin-id="{{ pin.id }}">
-            <i class="fa-solid fa-thumbtack"></i>
-            {% if user in pin.saved_by.all %}Saved{% else %}Save{% endif %}
-          </button>
+      <div class="comment-section">
+        <h3>Comments</h3>
+        <form method="POST" action="{% url 'add_comment' pin.id %}" class="comment-form">
+          {% csrf_token %}
+          <input type="text" name="comment" placeholder="Add a comment..." required>
+          <button type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
 
-
-          <a href="{{ pin.image.url }}" download class="btn-action download-btn">
-            <i class="fa-solid fa-download"></i>
-          </a>
-          <button class="btn-action save-btn">
-            <i class="fa-solid fa-thumbtack"></i> Save
-          </button>
-
-        </div>
-
-        <div class="pin-user">
-          <span class="username">{{ pin.user.username }}</span>
-        </div>
-
-        <div class="pin-info">
-          <h2>{{ pin.title }}</h2>
-          <p>{{ pin.description }}</p>
-        </div>
-
-        <div class="pin-comments">
-          <h3>Comments</h3>
-          <ul>
-            {% for comment in pin.comments.all %}
-            <li><strong>{{ comment.user.username }}</strong>: {{ comment.text }}</li>
-            {% empty %}
-            <li>No comments yet.</li>
-            {% endfor %}
-          </ul>
-
-          <form action="{% url 'add_comment' pin.id %}" method="POST">
-            {% csrf_token %}
-            <input type="text" name="comment" placeholder="Add a comment..." required>
-            <button type="submit"><i class="fa-solid fa-paper-plane"></i></button>
-          </form>
-        </div>
+        <ul class="comment-list">
+          {% for comment in comments %}
+          <li><strong>{{ comment.user.username }}</strong> {{ comment.text }}</li>
+          {% empty %}
+          <li class="no-comments">No comments yet.</li>
+          {% endfor %}
+        </ul>
       </div>
     </div>
   </div>
 
-  <div class="pin-right">
+  <!-- RIGHT SIDE: More Like This -->
+  <div class="related-pins">
     <h3>More like this</h3>
-    <div class="related-pin-grid">
-      {% for p in other_pins %}
-      <a href="{% url 'pin_detail' p.id %}" class="related-pin">
-        <img src="{{ p.image.url }}" alt="{{ p.title }}">
+    <div class="related-grid">
+      {% for other_pin in other_pins %}
+      <a href="{% url 'pin_detail' other_pin.id %}" class="related-pin-card">
+        <img src="{{ other_pin.image.url }}" alt="{{ other_pin.title }}">
       </a>
-      {% empty %}
-      <p>No other pins found.</p>
       {% endfor %}
     </div>
   </div>
-
 </div>
-{% endblock %}
 
-{% block extra_js %}
-<script>document.querySelectorAll('.save-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-        const pinId = btn.dataset.pinId;
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    function getCookie(name) {
+      let cookieValue = null;
+      if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let cookie of cookies) {
+          cookie = cookie.trim();
+          if (cookie.startsWith(name + '=')) {
+            cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+            break;
+          }
+        }
+      }
+      return cookieValue;
+    }
 
-        fetch(`/save/${pinId}/`, {
-            method: 'POST',
-            headers: {
-                'X-CSRFToken': csrftoken,
-                'Content-Type': 'application/json'
-            },
-        })
+    const csrftoken = getCookie('csrftoken');
+    const likeBtn = document.getElementById('like-btn');
+    const saveBtn = document.getElementById('save-btn');
+    const likeIcon = likeBtn.querySelector('i');
+    const saveIcon = saveBtn.querySelector('i');
+
+    // LIKE
+    likeBtn.addEventListener('click', () => {
+      fetch("{% url 'toggle_like' pin.id %}", {
+        method: 'POST',
+        headers: { 'X-CSRFToken': csrftoken }
+      })
         .then(res => res.json())
         .then(data => {
-            if(data.saved) {
-                btn.classList.add('saved');
-                btn.innerHTML = '<i class="fa-solid fa-thumbtack"></i> Saved';
-            } else {
-                btn.classList.remove('saved');
-                btn.innerHTML = '<i class="fa-solid fa-thumbtack"></i> Save';
-            }
-        })
-        .catch(err => console.error(err));
+          likeBtn.classList.toggle('liked', data.liked);
+          likeIcon.classList.add('fa-beat');
+          setTimeout(() => likeIcon.classList.remove('fa-beat'), 300);
+        });
     });
-});
 
+    // SAVE
+    saveBtn.addEventListener('click', () => {
+      fetch("{% url 'save_pin' pin.id %}", {
+        method: 'POST',
+        headers: { 'X-CSRFToken': csrftoken }
+      })
+        .then(res => res.json())
+        .then(data => {
+          saveBtn.classList.toggle('saved', data.saved);
+          saveIcon.classList.add('fa-bounce');
+          setTimeout(() => saveIcon.classList.remove('fa-bounce'), 400);
+        });
+    });
+  });
 </script>
+
 {% endblock %}

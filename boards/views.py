@@ -25,11 +25,13 @@ def create_board(request):
         form = BoardForm()
     return render(request, 'boards/create_board.html', {'form': form}) 
 
+@login_required
 def delete_board(request, pk):
     board = get_object_or_404(Board, pk=pk)
-    if request.user == board.user:  
+    if request.user == board.user:
         board.delete()
-    return redirect('boards_list') 
+    return redirect('boards_list')
+
 
 def board_detail(request, board_id):
     board = get_object_or_404(Board, id=board_id)

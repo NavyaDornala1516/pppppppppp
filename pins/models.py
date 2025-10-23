@@ -32,3 +32,14 @@ class Like(models.Model):
 
     def __str__(self):
         return f"{self.user.username} liked {self.pin.title}"
+
+class SavedPin(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='saved_pins')
+    pin = models.ForeignKey(Pin, on_delete=models.CASCADE, related_name='savedpin')
+    saved_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = ('user', 'pin')
+
+    def __str__(self):
+        return f'{self.user.username} saved {self.pin.title}'

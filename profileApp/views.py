@@ -3,18 +3,23 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from .models import Profile
 from .forms import ProfileForm
+from pins.models import Pin, SavedPin
 
+
+
+from pins.models import Pin, SavedPin  # make sure you imported both
 
 def view_profile(request, username):
     profile = get_object_or_404(Profile, user__username=username)
-
-    saved_pins = Pin.objects.filter(saved_by=profile.user)
+    saved_pins_list = SavedPin.objects.filter(user=profile.user).select_related('pin')
 
     context = {
         'profile': profile,
-        'saved_pins': saved_pins,
+        'saved_pins': [s.pin for s in saved_pins_list]
     }
-    return render(request, 'profile.html', context)
+    return render(request, 'profileApp/profile.html', context)
+
+
 
 @login_required
 def edit_profile(request):
@@ -32,3 +37,4 @@ def edit_profile(request):
 @login_required
 def my_profile(request):
     return redirect('view_profile', username=request.user.username)
+
